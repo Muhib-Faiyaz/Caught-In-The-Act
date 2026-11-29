@@ -7,8 +7,7 @@ import javafx.scene.layout.VBox;
 import static com.almasb.fxgl.dsl.FXGL.*;
 
 public class Hud {
-    private final Text hint = new Text(
-            "Collect all coins, then reach the exit.");
+    private final Text hint = new Text("Collect all coins, then reach the exit.");
 
     public void initUI() {
         Text score = new Text();
