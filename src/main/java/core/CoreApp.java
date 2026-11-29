@@ -11,7 +11,6 @@ import javafx.scene.input.KeyCode;
 import com.almasb.fxgl.entity.SpawnData;
 
 public class CoreApp extends GameApplication {
-
 private Entity player;
 private HealthComponent pHp;
 private Entity coin;
