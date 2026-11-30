@@ -14,12 +14,17 @@ public class gameEntityFactory implements EntityFactory {
 
     @Spawns ("player")
     public Entity spawnPlayer(SpawnData data){
+
+        int height =data.get ("height");
+        int width = data.get ("width");
     return entityBuilder(data)
         .type(Kind.PLAYER)
         .collidable()
-        .view(new Rectangle(20, 60, Color.DODGERBLUE))
-        .bbox(new HitBox("playerBody", new Point2D(2,6),BoundingShape.box(18,54)))
+        .view(new Rectangle(width, height, Color.DODGERBLUE))
+        .bbox(new HitBox("playerBody", new Point2D(4,4),BoundingShape.box(width-4,height-4)))
         .with(new HealthComponent(100))
+        .with("width",width)
+        .with("height",height)
         .build();
 
  
@@ -30,6 +35,7 @@ public class gameEntityFactory implements EntityFactory {
  public Entity spawnCoin(SpawnData data){
 
     int value = data.get("Value");
+   
     
     return entityBuilder(data)
     .type(Kind.COIN)
@@ -39,6 +45,21 @@ public class gameEntityFactory implements EntityFactory {
     .build();
 
     
+ }
+
+ @Spawns("wall")
+ public Entity spawnWall (SpawnData data){
+
+    int height = data.get("height");
+    int width = data.get("width");
+    Color color =data.get("color");
+
+    return entityBuilder(data)
+    .type(Kind.WALL)
+    .viewWithBBox(new Rectangle( width , height  , color))
+    .with("width",width)
+    .with("height",height)
+    .build();
  }
     
 }

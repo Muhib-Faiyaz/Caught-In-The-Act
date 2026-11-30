@@ -1,14 +1,13 @@
 package core;
 import com.almasb.fxgl.app.GameApplication;
 import com.almasb.fxgl.app.GameSettings;
-// import javafx.scene.paint.Color;
-// import javafx.scene.shape.Rectangle;
-// import javafx.scene.shape.Circle;
 import static com.almasb.fxgl.dsl.FXGL.*;
 import com.almasb.fxgl.entity.Entity;
 import com.almasb.fxgl.input.UserAction;
 import javafx.scene.input.KeyCode;
 import com.almasb.fxgl.entity.SpawnData;
+
+import javafx.scene.paint.Color;
 
 public class CoreApp extends GameApplication {
 private Entity player;
@@ -23,7 +22,7 @@ int windowX=800, windowY=600;
  @Override
  protected void initSettings(GameSettings settings) {
  settings.setTitle("Caught In The Act");
- settings.setVersion("0.002");
+ settings.setVersion("0.010");
  settings.setWidth(windowX);
  settings.setHeight(windowY);
  
@@ -36,15 +35,28 @@ int windowX=800, windowY=600;
  protected void initGame() {
     
     getGameWorld().addEntityFactory(new gameEntityFactory());
-    player = spawn("player",100,100);
+    
+    SpawnData playerData= new SpawnData(100,100);
+    playerData.put("height",40).put("width",40);
+    
+
+    player = spawn("player",playerData);
+
     pHp =player.getComponent(HealthComponent.class);
     
     SpawnData coinData =new SpawnData(200,300);
 
     coinData.put("Value",40);
     coin=spawn("coin",coinData);
-     
-     
+
+
+    SpawnData wall1Data= new SpawnData(500,300);
+    wall1Data.put("width",40).put("height",80).put("color",Color.RED);
+    spawn("wall",wall1Data);
+
+    SpawnData wall2Data= new SpawnData(300,500);
+    wall2Data.put("width",100).put("height",40).put("color",Color.BISQUE);
+     spawn("wall",wall2Data);
  
 
  
@@ -75,6 +87,43 @@ int windowX=800, windowY=600;
     }, key);
  }
 
+ private boolean overlaps (double l, double u, double w, double h, double wl,double wu,double ww, double wh ){
+    
+    return (l<wl+ww) && (l+w>wl) && (u<wu+wh) && (u+h>wu);
+ }
+
+ private boolean blocked (double x, double y){
+
+    if(x<0 || y<0 || x+ player.getInt("width")>windowX || y+player.getInt("height")>windowY) return true;
+
+    for (Entity wall: getGameWorld().getEntitiesByType(Kind.WALL)){
+        if (overlaps(x,y,player.getInt("width"),player.getInt("height"),
+                    wall.getX(),wall.getY(),wall.getInt("width"),wall.getInt("height")))
+                    
+            
+                    return true;
+    }
+    return false;
+ }
+
+private void move(double dx, double dy){
+    int steps= Math.max(1,(int)Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))));
+    for(int i=0;i<steps;i++){
+        moveOneStep(dx/steps,dy/steps);
+    }
+}
+ private void moveOneStep(double dx,double dy){
+    double x=player.getX();
+    double y=player.getY();
+
+    if (!blocked(x+dx,y)){
+        x += dx;
+    }
+    if(!blocked(x,y+dy)){
+        y+= dy;
+    }
+    player.setPosition(x,y);
+ }
  @Override
  protected void initInput(){
      
@@ -96,12 +145,13 @@ int windowX=800, windowY=600;
         if (length == 0) return;
         double step = 300 * Math.min(tpf,.05);
 
-        double X = player.getX() + (dx/length)*step;
-        double Y = player.getY() + (dy/length)*step;
+        // double X = player.getX() + (dx/length)*step;
+        // double Y = player.getY() + (dy/length)*step;
 
-        player.setPosition(Math.max(0,Math.min(windowX-20,X)) , Math.max(0,Math.min(windowY-60,Y)));
+        // player.setPosition(Math.max(0,Math.min(windowX-player.getInt("width"),X)) , 
+        //                 Math.max(0,Math.min(windowY-player.getInt("hieght"),Y)));
 
-        
+        move((dx/length)*step,(dy/length)*step);
 
          
     } 
