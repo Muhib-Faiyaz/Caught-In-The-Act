@@ -61,5 +61,22 @@ public class gameEntityFactory implements EntityFactory {
     .with("height",height)
     .build();
  }
+
+ @Spawns("exit")
+ public Entity spawnEcit (SpawnData data){
+
+    int height = data.get("height");
+    int width = data.get("width");
+    Color color =data.get("color");
+
+    return entityBuilder(data)
+    .type(Kind.EXIT)
+    .viewWithBBox(new Rectangle( width , height  , color))
+    .with("width",width)
+    .with("height",height)
+    .build();
+    }
+ }
+
     
-}
+

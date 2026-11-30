@@ -12,10 +12,12 @@ import javafx.scene.paint.Color;
 public class CoreApp extends GameApplication {
 private Entity player;
 private HealthComponent pHp;
-private Entity coin;
 private boolean right,left,up,down;
-private final int worldWidth = 1600;
-private final int worldHeight = 1200;
+private static final int tile=48;
+private  int worldWidth ;
+private  int worldHeight;
+
+
 
 int windowX=800, windowY=600;
  public static void main(String[] args) { launch(args); }
@@ -41,9 +43,18 @@ int windowX=800, windowY=600;
     
     getGameWorld().addEntityFactory(new gameEntityFactory());
     
-    SpawnData playerData= new SpawnData(100,100);
-    playerData.put("height",40).put("width",40);
-    player = spawn("player",playerData);
+    startRoom(new Room());
+ }
+
+ private void startRoom(Room room){
+
+    String[] map= room.map;
+
+    worldHeight= map.length*tile;
+    worldWidth= map[0].length()*tile;
+
+    player=LoadRoom.loadRoom(map, tile);
+    
     pHp =player.getComponent(HealthComponent.class);
 
 
@@ -52,22 +63,7 @@ int windowX=800, windowY=600;
     viewPort.bindToEntity(player,getAppWidth()/2.0,getAppHeight()/2.0);
 
     
-    SpawnData coinData =new SpawnData(200,300);
-    coinData.put("Value",40);
-    coin=spawn("coin",coinData);
 
-
-    SpawnData wall1Data= new SpawnData(500,300);
-    wall1Data.put("width",40).put("height",80).put("color",Color.RED);
-    spawn("wall",wall1Data);
-
-    SpawnData wall2Data= new SpawnData(300,500);
-    wall2Data.put("width",100).put("height",40).put("color",Color.BISQUE);
-     spawn("wall",wall2Data);
- 
-
-
- 
  }
 
  @Override 
