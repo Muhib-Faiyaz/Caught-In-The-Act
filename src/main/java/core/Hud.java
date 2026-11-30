@@ -12,10 +12,10 @@ public class Hud {
     public void initUI() {
         Text score = new Text();
         score.setFont(Font.font(22));
-        score.setFill(Color.WHITE);
+        score.setFill(Color.BLACK);
         score.textProperty().bind(getWorldProperties()
                 .intProperty("score").asString("Coins: %d"));
-        hint.setFill(Color.WHITE);
+        hint.setFill(Color.BLACK);
         VBox hud = new VBox(8, score, hint);
         addUINode(hud, 16, 16);
     }

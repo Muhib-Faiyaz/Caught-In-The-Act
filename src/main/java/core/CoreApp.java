@@ -14,6 +14,8 @@ private Entity player;
 private HealthComponent pHp;
 private Entity coin;
 private boolean right,left,up,down;
+private final int worldWidth = 1600;
+private final int worldHeight = 1200;
 
 int windowX=800, windowY=600;
  public static void main(String[] args) { launch(args); }
@@ -28,7 +30,10 @@ int windowX=800, windowY=600;
  
  }
 
- 
+ @Override
+ protected void initGameVars(java.util.Map<String,Object> vars){
+    vars.put("score",0);
+ }
 
 
  @Override
@@ -38,14 +43,16 @@ int windowX=800, windowY=600;
     
     SpawnData playerData= new SpawnData(100,100);
     playerData.put("height",40).put("width",40);
-    
-
     player = spawn("player",playerData);
-
     pHp =player.getComponent(HealthComponent.class);
+
+
+    var viewPort = getGameScene().getViewport();
+    viewPort.setBounds(0,0,worldWidth, worldHeight);
+    viewPort.bindToEntity(player,getAppWidth()/2.0,getAppHeight()/2.0);
+
     
     SpawnData coinData =new SpawnData(200,300);
-
     coinData.put("Value",40);
     coin=spawn("coin",coinData);
 
@@ -59,15 +66,14 @@ int windowX=800, windowY=600;
      spawn("wall",wall2Data);
  
 
+
  
  }
 
  @Override 
  protected void initPhysics(){
     onCollisionBegin(Kind.PLAYER, Kind.COIN, (p,c)->{
-        HealthComponent health =p.getComponent(HealthComponent.class);
-        int damage = c.getInt("Value");
-        health.damage(damage);
+        inc("score",1);
         c.removeFromWorld();
 
     });
@@ -94,7 +100,7 @@ int windowX=800, windowY=600;
 
  private boolean blocked (double x, double y){
 
-    if(x<0 || y<0 || x+ player.getInt("width")>windowX || y+player.getInt("height")>windowY) return true;
+    if(x<0 || y<0 || x+ player.getInt("width")>worldWidth || y+player.getInt("height")>worldHeight) return true;
 
     for (Entity wall: getGameWorld().getEntitiesByType(Kind.WALL)){
         if (overlaps(x,y,player.getInt("width"),player.getInt("height"),
@@ -145,15 +151,16 @@ private void move(double dx, double dy){
         if (length == 0) return;
         double step = 300 * Math.min(tpf,.05);
 
-        // double X = player.getX() + (dx/length)*step;
-        // double Y = player.getY() + (dy/length)*step;
-
-        // player.setPosition(Math.max(0,Math.min(windowX-player.getInt("width"),X)) , 
-        //                 Math.max(0,Math.min(windowY-player.getInt("hieght"),Y)));
-
         move((dx/length)*step,(dy/length)*step);
 
          
     } 
+
+
+    @Override 
+    protected void initUI(){
+        Hud hud =new Hud();
+        hud.initUI();
+    }
  
 }
