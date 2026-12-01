@@ -10,16 +10,16 @@ public class LoadRoom {
     public static Entity loadRoom(String[] map,int tile){
         Entity player =null ;
         
-        for(int i=0;i<map[0].length();i++){
+        for(int i=0;i<map.length;i++){
             for (int j=0;j<map[i].length();j++){
                 int x=j*tile;
                 int y=i*tile;
                 switch(map[i].charAt(j)){
 
                     case 'P'->{
-                        int inset =(tile-40)/2;
+                        int inset =(tile-32)/2;
                         SpawnData playerData= new SpawnData(x+inset,y+inset);
-                        playerData.put("height",40).put("width",40);
+                        playerData.put("height",32).put("width",32);
                         player=spawn("player",playerData);
                         player.setZIndex(10);
                     }
@@ -38,6 +38,15 @@ public class LoadRoom {
                         exitData.put("width",tile).put("height",tile).put("color",Color.GREEN);
                         Entity  Exit= spawn("exit",exitData);
                         Exit.setZIndex(0);
+                    }
+
+                    case 'G'->{
+                        int inset =(tile-32)/2;
+                        SpawnData guardData= new SpawnData(x+inset,y+inset);
+                        guardData.put("height",32).put("width",32);
+                        Entity guard =spawn("guard",guardData);
+                        guard.setZIndex(10);
+                        
                     }
                     case '.'->{}
                     default -> throw new IllegalArgumentException(

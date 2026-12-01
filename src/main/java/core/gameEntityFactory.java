@@ -50,14 +50,15 @@ public class gameEntityFactory implements EntityFactory {
     
  }
 
- //NEW : Guard spawn added 
-
  @Spawns("guard") 
  public Entity spawnGuard(SpawnData data){
 
+    int height = data.get("height");
+    int width = data.get("width");
+
     return entityBuilder(data)
     .type(Kind.GUARD)
-    .viewWithBBox(new Rectangle(32, 32, Color.GRAY))
+    .viewWithBBox(new Rectangle(width,height, Color.GRAY))
     .collidable()
     .build();
  }
@@ -78,7 +79,7 @@ public class gameEntityFactory implements EntityFactory {
  }
 
  @Spawns("exit")
- public Entity spawnEcit (SpawnData data){
+ public Entity spawnExit (SpawnData data){
 
     int height = data.get("height");
     int width = data.get("width");

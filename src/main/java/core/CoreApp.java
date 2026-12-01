@@ -16,6 +16,7 @@ private boolean right,left,up,down;
 private static final int tile=48;
 private  int worldWidth ;
 private  int worldHeight;
+private WallMovement wallMovement;
 
 
 
@@ -55,12 +56,15 @@ int windowX=800, windowY=600;
     worldHeight= map.length*tile;
     worldWidth= map[0].length()*tile;
 
+   wallMovement = new WallMovement(worldWidth, worldHeight);
+
     player=LoadRoom.loadRoom(map, tile);
     
     pHp =player.getComponent(HealthComponent.class);
 
-    Entity guard = spawn("guard", 8 * tile, 6 * tile); // NEW
-    guard.addComponent(new GuardBrain(player));        // NEW
+    for ( Entity guard : getGameWorld().getEntitiesByType(Kind.GUARD)){
+        guard.addComponent(new GuardBrain(player, wallMovement));
+    }
 
     var viewPort = getGameScene().getViewport();
     viewPort.setBounds(0,0,worldWidth, worldHeight);
@@ -94,43 +98,8 @@ int windowX=800, windowY=600;
     }, key);
  }
 
- private boolean overlaps (double l, double u, double w, double h, double wl,double wu,double ww, double wh ){
-    
-    return (l<wl+ww) && (l+w>wl) && (u<wu+wh) && (u+h>wu);
- }
+ 
 
- private boolean blocked (double x, double y){
-
-    if(x<0 || y<0 || x+ player.getInt("width")>worldWidth || y+player.getInt("height")>worldHeight) return true;
-
-    for (Entity wall: getGameWorld().getEntitiesByType(Kind.WALL)){
-        if (overlaps(x,y,player.getInt("width"),player.getInt("height"),
-                    wall.getX(),wall.getY(),wall.getInt("width"),wall.getInt("height")))
-                    
-            
-                    return true;
-    }
-    return false;
- }
-
-private void move(double dx, double dy){
-    int steps= Math.max(1,(int)Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))));
-    for(int i=0;i<steps;i++){
-        moveOneStep(dx/steps,dy/steps);
-    }
-}
- private void moveOneStep(double dx,double dy){
-    double x=player.getX();
-    double y=player.getY();
-
-    if (!blocked(x+dx,y)){
-        x += dx;
-    }
-    if(!blocked(x,y+dy)){
-        y+= dy;
-    }
-    player.setPosition(x,y);
- }
  @Override
  protected void initInput(){
      
@@ -153,7 +122,7 @@ private void move(double dx, double dy){
         if (length == 0) return;
         double step = 300 * Math.min(tpf,.05);
 
-        move((dx/length)*step,(dy/length)*step);
+        wallMovement.move(player, dx / length * step, dy / length * step);
 
          
     } 

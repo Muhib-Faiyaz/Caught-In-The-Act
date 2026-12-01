@@ -5,11 +5,19 @@ import com.almasb.fxgl.entity.component.Component;
 import javafx.geometry.Point2D;
 
 public class GuardBrain extends Component {
+
+    WallMovement wallMovement;
+
     private enum State { IDLE, CHASE }
     private State state = State.IDLE;
     private final Entity target;
 
-    public GuardBrain(Entity target) { this.target = target; }
+    public GuardBrain(Entity target, WallMovement wallMovement) {
+         
+        this.target = target;
+        this.wallMovement=wallMovement;
+        
+        }
 
     @Override
     public void onUpdate(double tpf) {
@@ -22,8 +30,8 @@ public class GuardBrain extends Component {
         if (state == State.CHASE && distance > 1) {
             double step = Math.min(distance, 90 * Math.min(tpf, 0.05));
             Point2D movement = delta.normalize().multiply(step);
-            entity.translateX(movement.getX());
-            entity.translateY(movement.getY());
+
+            wallMovement.move( entity, movement.getX(), movement.getY());
         }
     }
 }
