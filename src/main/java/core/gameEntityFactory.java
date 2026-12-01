@@ -20,7 +20,10 @@ public class gameEntityFactory implements EntityFactory {
     return entityBuilder(data)
         .type(Kind.PLAYER)
         .collidable()
-        .view(new Rectangle(width, height, Color.DODGERBLUE))
+
+        //replaced the blue Rectangle view
+        
+        .with(new SpriteComponent())
         .bbox(new HitBox("playerBody", new Point2D(4,4),BoundingShape.box(width-4,height-4)))
         .with(new HealthComponent(100))
         .with("width",width)
@@ -45,6 +48,18 @@ public class gameEntityFactory implements EntityFactory {
     .build();
 
     
+ }
+
+ //NEW : Guard spawn added 
+
+ @Spawns("guard") 
+ public Entity spawnGuard(SpawnData data){
+
+    return entityBuilder(data)
+    .type(Kind.GUARD)
+    .viewWithBBox(new Rectangle(32, 32, Color.GRAY))
+    .collidable()
+    .build();
  }
 
  @Spawns("wall")
@@ -77,6 +92,3 @@ public class gameEntityFactory implements EntityFactory {
     .build();
     }
  }
-
-    
-
