@@ -50,18 +50,20 @@ public class gameEntityFactory implements EntityFactory {
     
  }
 
- @Spawns("guard") 
- public Entity spawnGuard(SpawnData data){
-
-    int height = data.get("height");
+ @Spawns("guard")
+public Entity spawnGuard(SpawnData data) {
     int width = data.get("width");
+    int height = data.get("height");
 
     return entityBuilder(data)
-    .type(Kind.GUARD)
-    .viewWithBBox(new Rectangle(width,height, Color.GRAY))
-    .collidable()
-    .build();
- }
+            .type(Kind.GUARD)
+            .viewWithBBox(new Rectangle(width, height, Color.GRAY))
+            .collidable()
+            // REQUIRED: WallMovement reads the guard's body dimensions.
+            .with("width", width)
+            .with("height", height)
+            .build();
+}
 
  @Spawns("wall")
  public Entity spawnWall (SpawnData data){

@@ -49,31 +49,33 @@ int windowX=800, windowY=600;
     startRoom(new Room());
  }
 
- private void startRoom(Room room){
+private void startRoom(Room room) {
+    String[] map = room.map;
 
-    String[] map= room.map;
+    worldHeight = map.length * tile;
+    worldWidth = map[0].length() * tile;
+    wallMovement = new WallMovement(worldWidth, worldHeight);
 
-    worldHeight= map.length*tile;
-    worldWidth= map[0].length()*tile;
+    player = LoadRoom.loadRoom(map, tile);
+    pHp = player.getComponent(HealthComponent.class);
 
-   wallMovement = new WallMovement(worldWidth, worldHeight);
+    PatrolRoutes patrols = PatrolRoutes.load(tile);
 
-    player=LoadRoom.loadRoom(map, tile);
-    
-    pHp =player.getComponent(HealthComponent.class);
-
-    for ( Entity guard : getGameWorld().getEntitiesByType(Kind.GUARD)){
-        guard.addComponent(new GuardBrain(player, wallMovement));
+    // Attach a brain to every G tile spawned by LoadRoom.
+    for (Entity guard : getGameWorld().getEntitiesByType(Kind.GUARD)) {
+        guard.addComponent(new GuardBrain(
+                player,
+                wallMovement,
+                patrols.forGuard(guard),
+                worldWidth,
+                worldHeight
+        ));
     }
 
-    var viewPort = getGameScene().getViewport();
-    viewPort.setBounds(0,0,worldWidth, worldHeight);
-    viewPort.bindToEntity(player,getAppWidth()/2.0,getAppHeight()/2.0);
-
-    
-
- }
-
+    var viewport = getGameScene().getViewport();
+    viewport.setBounds(0, 0, worldWidth, worldHeight);
+    viewport.bindToEntity(player, getAppWidth() / 2.0, getAppHeight() / 2.0);
+}
  @Override 
  protected void initPhysics(){
     onCollisionBegin(Kind.PLAYER, Kind.COIN, (p,c)->{
