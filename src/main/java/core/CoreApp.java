@@ -41,6 +41,8 @@ int windowX=800, windowY=600;
  @Override
  protected void initGame() {
     
+    getGameScene().setBackgroundColor(Color.web("#202B38")); // NEW: HUD text is white
+
     getGameWorld().addEntityFactory(new gameEntityFactory());
     
     startRoom(new Room());
@@ -57,6 +59,8 @@ int windowX=800, windowY=600;
     
     pHp =player.getComponent(HealthComponent.class);
 
+    Entity guard = spawn("guard", 8 * tile, 6 * tile); // NEW
+    guard.addComponent(new GuardBrain(player));        // NEW
 
     var viewPort = getGameScene().getViewport();
     viewPort.setBounds(0,0,worldWidth, worldHeight);
@@ -70,6 +74,7 @@ int windowX=800, windowY=600;
  protected void initPhysics(){
     onCollisionBegin(Kind.PLAYER, Kind.COIN, (p,c)->{
         inc("score",1);
+        play("pickup.wav"); // New
         c.removeFromWorld();
 
     });
@@ -144,6 +149,7 @@ private void move(double dx, double dy){
         double dy= (down? 1:0) - (up? 1:0);
 
         double length= Math.hypot(dx, dy);
+        player.getComponent(SpriteComponent.class).setMoving(length > 0); // NEW: before the early return
         if (length == 0) return;
         double step = 300 * Math.min(tpf,.05);
 
