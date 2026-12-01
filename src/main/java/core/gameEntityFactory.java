@@ -94,6 +94,20 @@ public Entity spawnGuard(SpawnData data) {
     .with("height",height)
     .build();
  }
+ @Spawns("trap")
+ public Entity spawnTrap(SpawnData data){
+    int width = data.get("width");
+    int height = data.get("height");
+    Rectangle view = new Rectangle(width, height, Color.MAGENTA);
+
+    return entityBuilder(data)
+    .type(Kind.TRAP)
+    .viewWithBBox(view)
+    .collidable()
+    .with(new LaserTrap(view))
+    .build();
+ }
+
  @Spawns("exit")
  public Entity spawnExit (SpawnData data){
 
@@ -106,22 +120,6 @@ public Entity spawnGuard(SpawnData data) {
     .viewWithBBox(new Rectangle( width , height  , color))
     .with("width",width)
     .with("height",height)
-    .build();
-    }
-
-    @Spawns("trap")
- public Entity spawnTrap (SpawnData data){
-
-    int height = data.get("height");
-    int width = data.get("width");
-    Color color =data.get("color");
-
-    return entityBuilder(data)
-    .type(Kind.TRAP)
-    .viewWithBBox(new Rectangle( width , height  , color))
-    .with("width",width)
-    .with("height",height)
-    .collidable()
     .build();
     }
  }

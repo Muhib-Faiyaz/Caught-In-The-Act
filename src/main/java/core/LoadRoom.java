@@ -48,16 +48,15 @@ public class LoadRoom {
                         guard.setZIndex(10);
                         
                     }
+                    case 'T'->{
+                        SpawnData trapData= new SpawnData(x,y);
+                        trapData.put("width",tile).put("height",tile);
+                        spawn("trap",trapData);
+                    }
                     case 'O'->{
                         SpawnData objectData= new SpawnData(x,y);
                         objectData.put("width",tile).put("height",tile).put("color",Color.WHITE);
                         spawn("object",objectData);
-                    }
-
-                    case 'T'->{
-                        SpawnData trapData= new SpawnData(x,y);
-                        trapData.put("width",tile).put("height",tile).put("color",Color.BLUE);
-                        spawn("trap",trapData);
                     }
                     case '.'->{}
                     default -> throw new IllegalArgumentException(
@@ -73,4 +72,3 @@ public class LoadRoom {
     }
 
 }
-

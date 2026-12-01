@@ -66,9 +66,7 @@ private void startRoom(Room room) {
         guard.addComponent(new GuardBrain(
                 player,
                 wallMovement,
-                patrols.forGuard(guard),
-                worldWidth,
-                worldHeight
+                patrols.forGuard(guard)
         ));
     }
 
