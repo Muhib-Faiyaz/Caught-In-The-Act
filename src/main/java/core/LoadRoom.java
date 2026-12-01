@@ -48,6 +48,11 @@ public class LoadRoom {
                         guard.setZIndex(10);
                         
                     }
+                    case 'O'->{
+                        SpawnData objectData= new SpawnData(x,y);
+                        objectData.put("width",tile).put("height",tile).put("color",Color.WHITE);
+                        spawn("object",objectData);
+                    }
                     case '.'->{}
                     default -> throw new IllegalArgumentException(
                         "Unknown tile at column " + j + ", row " + i);
