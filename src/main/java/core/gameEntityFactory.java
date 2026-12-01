@@ -108,4 +108,20 @@ public Entity spawnGuard(SpawnData data) {
     .with("height",height)
     .build();
     }
+
+    @Spawns("trap")
+ public Entity spawnTrap (SpawnData data){
+
+    int height = data.get("height");
+    int width = data.get("width");
+    Color color =data.get("color");
+
+    return entityBuilder(data)
+    .type(Kind.TRAP)
+    .viewWithBBox(new Rectangle( width , height  , color))
+    .with("width",width)
+    .with("height",height)
+    .collidable()
+    .build();
+    }
  }

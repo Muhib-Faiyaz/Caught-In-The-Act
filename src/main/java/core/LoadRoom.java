@@ -53,6 +53,12 @@ public class LoadRoom {
                         objectData.put("width",tile).put("height",tile).put("color",Color.WHITE);
                         spawn("object",objectData);
                     }
+
+                    case 'T'->{
+                        SpawnData trapData= new SpawnData(x,y);
+                        trapData.put("width",tile).put("height",tile).put("color",Color.BLUE);
+                        spawn("trap",trapData);
+                    }
                     case '.'->{}
                     default -> throw new IllegalArgumentException(
                         "Unknown tile at column " + j + ", row " + i);
