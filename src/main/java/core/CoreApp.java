@@ -5,7 +5,6 @@ import static com.almasb.fxgl.dsl.FXGL.*;
 import com.almasb.fxgl.entity.Entity;
 import com.almasb.fxgl.input.UserAction;
 import javafx.scene.input.KeyCode;
-import com.almasb.fxgl.entity.SpawnData;
 
 import javafx.scene.paint.Color;
 

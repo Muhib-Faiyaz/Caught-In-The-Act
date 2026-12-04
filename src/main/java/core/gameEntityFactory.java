@@ -65,19 +65,30 @@ public Entity spawnGuard(SpawnData data) {
 }
 
  @Spawns("wall")
- public Entity spawnWall (SpawnData data){
-
-    int height = data.get("height");
+public Entity spawnWall(SpawnData data) {
     int width = data.get("width");
-    Color color =data.get("color");
+    int height = data.get("height");
+
+    String fileName;
+    if (width > height) {
+        fileName = "wallHorizontal.png";
+    } else if (height > width) {
+        fileName = "wall_vertical.png";
+    } else {
+        fileName = "wallPillar.png";
+    }
+
+    var wallView = texture(fileName);
+    wallView.setSmooth(false);
 
     return entityBuilder(data)
-    .type(Kind.WALL)
-    .viewWithBBox(new Rectangle( width , height  , color))
-    .with("width",width)
-    .with("height",height)
-    .build();
- }
+            .type(Kind.WALL)
+            .view(wallView)
+            .bbox(new HitBox(BoundingShape.box(width, height)))
+            .with("width", width)
+            .with("height", height)
+            .build();
+}
 
  @Spawns("object")
  public Entity object (SpawnData data){
