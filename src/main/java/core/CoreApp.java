@@ -104,7 +104,7 @@ private void openRoom(int index) {
 
     onCollisionBegin(Kind.PLAYER, Kind.COIN, (p,c)->{
         inc("score",1);
-        play("pickup.wav"); // New
+        play("COIN.wav"); 
         c.removeFromWorld();
 
     });
