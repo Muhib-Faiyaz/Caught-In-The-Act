@@ -56,7 +56,8 @@ public Entity spawnGuard(SpawnData data) {
 
     return entityBuilder(data)
             .type(Kind.GUARD)
-            .viewWithBBox(new Rectangle(width, height, Color.GRAY))
+            .with(new SpriteComponent("Guard.png"))
+            .bbox(new HitBox(BoundingShape.box(width, height)))
             .collidable()
             .with("width", width)
             .with("height", height)

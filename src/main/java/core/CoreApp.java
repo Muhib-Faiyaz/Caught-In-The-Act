@@ -188,13 +188,21 @@ private void openRoom(int index) {
         double dx=(right? 1:0) - (left? 1:0);
         double dy= (down? 1:0) - (up? 1:0);
 
-        double length= Math.hypot(dx, dy);
-        player.getComponent(SpriteComponent.class).setMoving(length > 0); // NEW: before the early return
-        if (length == 0) return;
-        double step = 300 * Math.min(tpf,.05);
+        double length = Math.hypot(dx, dy);
+        SpriteComponent sprite = player.getComponent(SpriteComponent.class);
+
+        if (length == 0) {
+            sprite.setMoving(false);
+            return;
+        }
+
+        double step = 300 * Math.min(tpf, 0.05);
+        double oldX = player.getX();
+        double oldY = player.getY();
 
         wallMovement.move(player, dx / length * step, dy / length * step);
 
+        sprite.updateMotion(player.getX() - oldX, player.getY() - oldY);
          
     } 
 

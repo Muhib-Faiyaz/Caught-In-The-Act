@@ -53,13 +53,21 @@ public class GuardBrain extends Component {
     @Override
     public void onUpdate(double tpf) {
 
-        if (getb("finished")) return;
+        SpriteComponent sprite = entity.getComponent(SpriteComponent.class);
+
+        if (getb("finished")) {
+            sprite.setMoving(false);
+            return;
+        }
         
         double dt = Math.min(tpf, 0.05);
         updateBeam();
         Point2D player = target.getCenter();
         boolean sees = light.contains(player.subtract(entity.getX(), entity.getY()));
         light.setFill(Color.rgb(255, state == State.PATROL ? 200 : 30, 40, 0.30));
+        
+        Point2D before = pos();
+
         switch (state) {
             case PATROL -> {
                 if (sees) {
@@ -86,6 +94,9 @@ public class GuardBrain extends Component {
             case CHASE -> chase(player, sees, dt);
             case RETURN -> retrace();
         }
+
+        Point2D displacement = pos().subtract(before);
+        sprite.updateMotion(displacement.getX(), displacement.getY());
     }
 
     // Start (or keep) chasing, heading for this spot. Used by the beam and by the laser.
