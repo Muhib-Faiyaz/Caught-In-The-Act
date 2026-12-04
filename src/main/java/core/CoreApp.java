@@ -176,6 +176,8 @@ private void openRoom(int index) {
     
     @Override 
     protected void onUpdate(double tpf){
+        if (phase != Phase.PLAYING) return;
+
         
         double dx=(right? 1:0) - (left? 1:0);
         double dy= (down? 1:0) - (up? 1:0);
