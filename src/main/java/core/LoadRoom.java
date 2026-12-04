@@ -28,6 +28,17 @@ public class LoadRoom {
                         wallData.put("width",tile).put("height",tile).put("color",Color.RED);
                         spawn("wall",wallData);
                     }
+
+                    case '-' -> {
+                        SpawnData wallData = new SpawnData(x, y + (tile - 24) / 2.0);
+                        wallData.put("width", tile).put("height", 24).put("color", Color.RED);
+                        spawn("wall", wallData);
+                    }
+                    case '|' -> {
+                        SpawnData wallData = new SpawnData(x + (tile - 24) / 2.0, y);
+                        wallData.put("width", 24).put("height", tile).put("color", Color.RED);
+                        spawn("wall", wallData);
+                    }
                     case 'C'->{
                         SpawnData coinData =new SpawnData(x+tile/2,y+tile/2);
                         coinData.put("Value",40);
