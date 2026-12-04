@@ -16,13 +16,11 @@ public class gameEntityFactory implements EntityFactory {
     public Entity spawnPlayer(SpawnData data){
 
         int height =data.get ("height");
-        int width = data.get ("width");
-    return entityBuilder(data)
+        int width = data.get ("width")
+        ;
+       return entityBuilder(data)
         .type(Kind.PLAYER)
         .collidable()
-
-        //replaced the blue Rectangle view
-        
         .with(new SpriteComponent())
         .bbox(new HitBox("playerBody", new Point2D(4,4),BoundingShape.box(width-4,height-4)))
         .with(new HealthComponent(100))
@@ -59,7 +57,6 @@ public Entity spawnGuard(SpawnData data) {
             .type(Kind.GUARD)
             .viewWithBBox(new Rectangle(width, height, Color.GRAY))
             .collidable()
-            // REQUIRED: WallMovement reads the guard's body dimensions.
             .with("width", width)
             .with("height", height)
             .build();
@@ -120,6 +117,7 @@ public Entity spawnGuard(SpawnData data) {
     .viewWithBBox(new Rectangle( width , height  , color))
     .with("width",width)
     .with("height",height)
+    .collidable()
     .build();
     }
  }

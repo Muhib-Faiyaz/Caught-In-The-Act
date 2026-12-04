@@ -10,17 +10,24 @@ import com.almasb.fxgl.entity.SpawnData;
 import javafx.scene.paint.Color;
 
 public class CoreApp extends GameApplication {
+
 private Entity player;
 private HealthComponent pHp;
-private boolean right,left,up,down;
+
 private static final int tile=48;
 private  int worldWidth ;
 private  int worldHeight;
+private  final int windowX=800, windowY=600;
+
+private boolean right,left,up,down;
 private WallMovement wallMovement;
 
+private enum Phase {PLAYING , LOST , WON}
+private Phase  phase = Phase.PLAYING;
+
+private Hud hud;
 
 
-int windowX=800, windowY=600;
  public static void main(String[] args) { launch(args); }
 
 
@@ -33,9 +40,12 @@ int windowX=800, windowY=600;
  
  }
 
+
+
  @Override
  protected void initGameVars(java.util.Map<String,Object> vars){
     vars.put("score",0);
+    vars,put("finished",false);
  }
 
 
@@ -128,9 +138,26 @@ private void startRoom(Room room) {
     } 
 
 
+    private void finish(Phase next){
+        if(phase != Phase.PLAYING) return;
+
+        phase = next;
+        up=down=left=right=false;
+        player.getComponent(SpriteComponent.class).setMoving(false);
+
+        set("finished", true);
+
+        if(phase == Phase.WON){
+            hud.setStatus("Confrats you Escaped! Press R to restart");
+        }
+        else{
+            hud.setStatus("Caught! Press R to retry");
+        }
+
+    }
     @Override 
     protected void initUI(){
-        Hud hud =new Hud();
+        hud =new Hud();
         hud.initUI();
     }
  
