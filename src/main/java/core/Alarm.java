@@ -13,11 +13,19 @@ import static com.almasb.fxgl.dsl.FXGL.play;
 import static com.almasb.fxgl.dsl.FXGL.removeUINode;
 import static com.almasb.fxgl.dsl.FXGL.runOnce;
 
+import com.almasb.fxgl.time.TimerAction;
+
 /** Room-wide alarm. While it is on, every GuardBrain chases the player from any distance. */
 final class Alarm {
-    static final double DURATION = 7;
 
     private static boolean on;
+    private static Rectangle tint;
+    private static FadeTransition pulse;
+    private static TimerAction timeout;
+
+
+    static final double DURATION = 7;
+
 
     private Alarm() { }
 
@@ -48,4 +56,23 @@ final class Alarm {
             removeUINode(tint);
         }, Duration.seconds(DURATION));
     }
+
+     static void reset() {
+        on = false;
+
+        if (timeout != null) {
+            timeout.expire();
+            timeout = null;
+        }
+
+        if (pulse != null) {
+            pulse.stop();
+            pulse = null;
+        }
+
+        if (tint != null) {
+            removeUINode(tint);
+            tint = null;
+        }
+}
 }

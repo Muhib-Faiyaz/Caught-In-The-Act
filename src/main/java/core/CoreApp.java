@@ -27,6 +27,8 @@ private Phase  phase = Phase.PLAYING;
 
 private Hud hud;
 
+private final java.util.List <String[]> rooms = new Room().getMaps();
+private int levelIndex =0;
 
  public static void main(String[] args) { launch(args); }
 
@@ -45,7 +47,7 @@ private Hud hud;
  @Override
  protected void initGameVars(java.util.Map<String,Object> vars){
     vars.put("score",0);
-    vars,put("finished",false);
+    vars.put("finished",false);
  }
 
 
@@ -55,12 +57,15 @@ private Hud hud;
     getGameScene().setBackgroundColor(Color.web("#202B38")); // NEW: HUD text is white
 
     getGameWorld().addEntityFactory(new gameEntityFactory());
+
+    phase = Phase.PLAYING;
+    up = down = left = right = false;
     
-    startRoom(new Room());
+    startRoom(rooms.get(levelIndex));
  }
 
-private void startRoom(Room room) {
-    String[] map = room.map;
+private void startRoom(String[] map) {
+    
 
     worldHeight = map.length * tile;
     worldWidth = map[0].length() * tile;
@@ -71,7 +76,6 @@ private void startRoom(Room room) {
 
     PatrolRoutes patrols = PatrolRoutes.load(tile);
 
-    // Attach a brain to every G tile spawned by LoadRoom.
     for (Entity guard : getGameWorld().getEntitiesByType(Kind.GUARD)) {
         guard.addComponent(new GuardBrain(
                 player,
@@ -84,12 +88,53 @@ private void startRoom(Room room) {
     viewport.setBounds(0, 0, worldWidth, worldHeight);
     viewport.bindToEntity(player, getAppWidth() / 2.0, getAppHeight() / 2.0);
 }
+
+
+private void openRoom(int index) {
+
+    Alarm.reset();
+    levelIndex = index;
+    getGameController().startNewGame();
+    
+}   
  @Override 
  protected void initPhysics(){
+
+    if(phase != Phase.PLAYING) return;
+
     onCollisionBegin(Kind.PLAYER, Kind.COIN, (p,c)->{
         inc("score",1);
         play("pickup.wav"); // New
         c.removeFromWorld();
+
+    });
+
+    onCollisionBegin(Kind.PLAYER, Kind.EXIT, (p,e)->{
+
+        if( getGameWorld().getEntitiesByType(Kind.COIN).isEmpty()){
+            finish(Phase.WON);
+        }
+        else{
+            hud.setStatus("Collect the remaining coins, then return to the exit.");
+        }
+
+    });
+
+    onCollisionBegin(Kind.PLAYER, Kind.GUARD, (p,g)->{
+
+        hud.setStatus("Press R to retry");
+        finish(Phase.LOST);
+
+    });
+    onCollisionBegin(Kind.PLAYER, Kind.TRAP, (p,g)->{
+
+        pHp.damage(50);
+        hud.setStatus("Damage Taken 50 . Health reamaining : "+pHp.getHp());
+        if(pHp.getHp()<=0){
+            hud.setStatus("You're DEAD");
+            finish(Phase.LOST);
+        }
+        
 
     });
  }
@@ -118,7 +163,15 @@ private void startRoom(Room room) {
     bind(KeyCode.W,"Up",v->up=v);
     bind(KeyCode.S,"Down",v->down=v);
 
-    onKeyDown(KeyCode.E, ()->System.out.println(pHp.getHp()));
+    onKeyDown(KeyCode.R,()->openRoom(levelIndex));
+    onKeyDown(KeyCode.ENTER , ()->{
+        
+        if(phase == Phase.WON && levelIndex+1<rooms.size()){
+            openRoom(levelIndex + 1);
+        }
+    });
+
+
     }
     
     @Override 
@@ -151,7 +204,7 @@ private void startRoom(Room room) {
             hud.setStatus("Confrats you Escaped! Press R to restart");
         }
         else{
-            hud.setStatus("Caught! Press R to retry");
+            hud.setStatus("Press R to retry");
         }
 
     }

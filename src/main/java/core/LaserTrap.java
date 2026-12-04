@@ -17,6 +17,9 @@ public class LaserTrap extends Component {
 
     @Override
     public void onUpdate(double tpf) {
+
+        if (getb("finished")) return;
+
         time += tpf;
         cooldown -= tpf;
         boolean on = time % 3 >= 1.5;
@@ -26,6 +29,8 @@ public class LaserTrap extends Component {
         if (on && cooldown <= 0 && entity.isColliding(player)) {
             getGameWorld().getEntitiesByType(Kind.GUARD)
                     .forEach(g -> g.getComponent(GuardBrain.class).alarm(player.getCenter()));
+            
+            Alarm.trigger();
             getNotificationService().pushNotification("ALARM!");
             cooldown = 3;
         }

@@ -6,6 +6,7 @@ import javafx.geometry.Point2D;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Polygon;
+import static com.almasb.fxgl.dsl.FXGL.getb;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -49,6 +50,9 @@ public class GuardBrain extends Component {
 
     @Override
     public void onUpdate(double tpf) {
+
+        if (getb("finished")) return;
+        
         double dt = Math.min(tpf, 0.05);
         updateBeam();
         Point2D player = target.getCenter();
