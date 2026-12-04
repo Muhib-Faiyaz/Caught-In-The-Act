@@ -2,6 +2,7 @@ package core;
 
 import static com.almasb.fxgl.dsl.FXGL.getGameWorld;
 import com.almasb.fxgl.entity.Entity;
+import static com.almasb.fxgl.dsl.FXGL.play;
 
 final class WallMovement {
 
@@ -43,14 +44,15 @@ final class WallMovement {
 
  private boolean blocked (double x, double y , int width, int height){
 
-    if(x<0 || y<0 || x+ width > worldWidth || y+height > worldHeight) return true;
-
+    if(x<0 || y<0 || x+ width > worldWidth || y+height > worldHeight){ 
+        return true;
+    }
     for (Entity wall: getGameWorld().getEntitiesByType(Kind.WALL)){
 
         if (overlaps(x, y, width, height, wall.getX(), wall.getY(),
              wall.getInt("width"), wall.getInt("height")))
                     
-            
+ 
                     return true;
     }
     return false;

@@ -9,6 +9,7 @@ import com.almasb.fxgl.physics.BoundingShape;
 import javafx.geometry.Point2D;
 
 import static com.almasb.fxgl.dsl.FXGL.entityBuilder;
+import static com.almasb.fxgl.dsl.FXGL.texture;
 
 public class gameEntityFactory implements EntityFactory {
 
@@ -82,14 +83,19 @@ public Entity spawnGuard(SpawnData data) {
 
     int height = data.get("height");
     int width = data.get("width");
-    Color color =data.get("color");
+
+    var shelf = texture("shelfHorizontal.png");
+   shelf.setPreserveRatio(true);
+   shelf.setFitWidth(width);
+   shelf.setSmooth(false);
 
     return entityBuilder(data)
-    .type(Kind.WALL)
-    .viewWithBBox(new Rectangle( width , height  , color))
-    .with("width",width)
-    .with("height",height)
-    .build();
+            .type(Kind.WALL)
+            .view(shelf)
+            .bbox(new HitBox(BoundingShape.box(width, height)))
+            .with("width", width)
+            .with("height", height)
+            .build();
  }
  @Spawns("trap")
  public Entity spawnTrap(SpawnData data){
@@ -110,14 +116,16 @@ public Entity spawnGuard(SpawnData data) {
 
     int height = data.get("height");
     int width = data.get("width");
-    Color color =data.get("color");
 
     return entityBuilder(data)
     .type(Kind.EXIT)
-    .viewWithBBox(new Rectangle( width , height  , color))
+    .view("exit.png")
+    .bbox(new HitBox(BoundingShape.box( width , height)))
     .with("width",width)
     .with("height",height)
     .collidable()
     .build();
     }
+
+
  }

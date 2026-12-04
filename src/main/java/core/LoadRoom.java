@@ -1,6 +1,9 @@
 package core;
 
+import static com.almasb.fxgl.dsl.FXGL.entityBuilder;
 import static com.almasb.fxgl.dsl.FXGL.spawn;
+import static com.almasb.fxgl.dsl.FXGL.texture;
+
 import com.almasb.fxgl.entity.Entity;
 import com.almasb.fxgl.entity.SpawnData;
 
@@ -14,6 +17,7 @@ public class LoadRoom {
             for (int j=0;j<map[i].length();j++){
                 int x=j*tile;
                 int y=i*tile;
+                entityBuilder().at(x, y).view(texture("floor.png")).buildAndAttach().setZIndex(-10);
                 switch(map[i].charAt(j)){
 
                     case 'P'->{
@@ -38,6 +42,11 @@ public class LoadRoom {
                         SpawnData wallData = new SpawnData(x + (tile - 24) / 2.0, y);
                         wallData.put("width", 24).put("height", tile).put("color", Color.RED);
                         spawn("wall", wallData);
+                    }
+                    case 'O'->{
+                        SpawnData objectData= new SpawnData(x,y+12);
+                        objectData.put("width",tile).put("height",tile).put("color",Color.WHITE);
+                        spawn("object",objectData);
                     }
                     case 'C'->{
                         SpawnData coinData =new SpawnData(x+tile/2,y+tile/2);
@@ -64,12 +73,8 @@ public class LoadRoom {
                         trapData.put("width",tile).put("height",tile);
                         spawn("trap",trapData);
                     }
-                    case 'O'->{
-                        SpawnData objectData= new SpawnData(x,y);
-                        objectData.put("width",tile).put("height",tile).put("color",Color.WHITE);
-                        spawn("object",objectData);
-                    }
                     case '.'->{}
+                    
                     default -> throw new IllegalArgumentException(
                         "Unknown tile at column " + j + ", row " + i);
 

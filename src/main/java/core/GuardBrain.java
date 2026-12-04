@@ -7,6 +7,7 @@ import javafx.geometry.Rectangle2D;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Polygon;
 import static com.almasb.fxgl.dsl.FXGL.getb;
+import static com.almasb.fxgl.dsl.FXGL.play;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -20,7 +21,7 @@ public class GuardBrain extends Component {
     private static final double HALF_ANGLE = Math.toRadians(24);
     private static final int RAYS = 16;
 
-    private enum State { PATROL, CHASE, RETURN }
+    private enum State { PATROL, ALERT ,CHASE, RETURN }
     private final Entity target;
     private final WallMovement movement;
     private final List<Point2D> route;
@@ -32,7 +33,8 @@ public class GuardBrain extends Component {
     private Point2D bounce = new Point2D(1, 0); // used only when the guard has no route
     private Point2D lastSeen;
     private int waypoint, direction = 1;
-    private double facing, chaseTime;
+    private double facing, chaseTime, alertTime;
+    
 
     GuardBrain(Entity target, WallMovement movement, PatrolRoutes.Route route) {
         this.target = target;
@@ -60,9 +62,27 @@ public class GuardBrain extends Component {
         light.setFill(Color.rgb(255, state == State.PATROL ? 200 : 30, 40, 0.30));
         switch (state) {
             case PATROL -> {
-                if (sees) alarm(player);
-                else patrol(dt);
+                if (sees) {
+                    lastSeen = player;
+                    alertTime = 0;
+                    state = State.ALERT;
+                    play("guardSpot.wav");
+                } else {
+                    patrol(dt);
+                }
             }
+            case ALERT -> {
+                if (sees) {
+                    lastSeen = player;
+                }
+
+                alertTime += dt;
+
+                if (alertTime >= 0.3) {
+                    chaseTime = 0;
+                    state = State.CHASE;
+                }
+}
             case CHASE -> chase(player, sees, dt);
             case RETURN -> retrace();
         }
@@ -75,6 +95,7 @@ public class GuardBrain extends Component {
     }
 
     private void chase(Point2D player, boolean sees, double dt) {
+
         if (sees) lastSeen = player;
         Point2D before = pos();
         walk(lastSeen, CHASE_SPEED * dt);

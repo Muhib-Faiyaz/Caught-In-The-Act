@@ -38,7 +38,7 @@ final class Alarm {
             return;
         }
         on = true;
-        play("alarm.wav");   // put a ~7s clip at assets/sounds/alarm.wav
+        play("Alarm.wav");  
 
         Rectangle tint = new Rectangle(getAppWidth(), getAppHeight(), Color.RED);
         tint.setMouseTransparent(true);

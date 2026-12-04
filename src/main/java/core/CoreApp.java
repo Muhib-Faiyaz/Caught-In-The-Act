@@ -113,6 +113,7 @@ private void openRoom(int index) {
 
         if( getGameWorld().getEntitiesByType(Kind.COIN).isEmpty()){
             finish(Phase.WON);
+            play("EXIT-HIT.wav");
         }
         else{
             hud.setStatus("Collect the remaining coins, then return to the exit.");
@@ -170,7 +171,12 @@ private void openRoom(int index) {
             openRoom(levelIndex + 1);
         }
     });
-
+    onKeyDown(KeyCode.T, () -> play("EXIT_HIT.wav"));
+    onKeyDown(KeyCode.Y, () -> play("guardsChase.wav"));
+    onKeyDown(KeyCode.U, () -> play("guardSpot.wav"));
+    onKeyDown(KeyCode.I, () -> play("wallHit.wav"));
+    onKeyDown(KeyCode.O, () -> play("Alarm.wav"));
+    onKeyDown(KeyCode.P, () -> play("COIN.wav"));
 
     }
     
@@ -204,6 +210,7 @@ private void openRoom(int index) {
 
         if(phase == Phase.WON){
             hud.setStatus("Confrats you Escaped! Press R to restart");
+            play("exit.wav");
         }
         else{
             hud.setStatus("Press R to retry");
